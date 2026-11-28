@@ -36,16 +36,15 @@ class PolicyBoundaryAuditTests(unittest.TestCase):
     def test_active_v7016_pins_keep_apple_ota_and_pcc_before_cloudflare(self):
         profile = json.loads((ROOT / "build/profile.json").read_text(encoding="utf-8"))
         by_tag = {row["tag"]: row for row in profile["remote_rules"]}
-        if "v7.0.16/Apple.lsr" not in by_tag["Our-Apple"]["uri"]:
-            self.assertIn("v7.0.3/Apple.lsr", by_tag["Our-Apple"]["uri"])
-            return
+        from loon_resources import content_rules, pinned_uri
+        for tag, filename in self.candidates.items():
+            current = ROOT / pinned_uri(by_tag[tag]["uri"])["path"]
+            self.assertTrue(set(content_rules((ROOT / filename).read_bytes())) <= set(content_rules(current.read_bytes())))
         tags = [row["tag"] for row in profile["remote_rules"]]
         self.assertLess(tags.index("Our-AppleOTA"), tags.index("Our-Apple"))
         self.assertLess(tags.index("Our-Apple"), tags.index("Our-Cloudflare"))
         self.assertEqual(by_tag["Our-Apple"]["policy"], "Apple")
         self.assertEqual(by_tag["Our-SharedInfrastructure"]["policy"], "Proxy")
-        self.assertIn("v7.0.16/SharedInfrastructure.lsr",
-                      by_tag["Our-SharedInfrastructure"]["uri"])
         from route_diagnostics import Router
         router = Router()
         expected = {

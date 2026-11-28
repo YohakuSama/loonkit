@@ -63,7 +63,7 @@ class Issue186RoutingTests(unittest.TestCase):
                 self.assertRegex(
                     row["uri"],
                     r"/[0-9a-f]{40}/rules/releases/" +
-                    re.escape(expected_asset_version) + "/" +
+                    r"v[0-9]+[.][0-9]+[.][0-9]+" + "/" +
                     filename.replace(".", r"[.]") + "$",
                 )
                 path = ROOT / pinned_uri(row["uri"])["path"]

@@ -1,54 +1,113 @@
-name: Upstream Review (read only)
+name: Stable Rolling Rules
 on:
   schedule:
-    - cron: '20 2 * * 1'
+    - cron: '20 2 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rules-update.yml'
+      - 'scripts/rolling_rules.py'
+      - 'scripts/upstream_review.py'
+      - 'rules/sources.json'
 permissions:
   contents: read
+concurrency:
+  group: loonkit-stable-rolling
+  cancel-in-progress: false
 jobs:
-  review:
+  roll:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12'
-      - run: python3 scripts/verify_release.py --check
-      - name: Validate immutable pinned resources on GitHub Raw
-        run: python3 scripts/verify_release.py --check --remote
-      - name: Fetch, normalize, deduplicate and analyze upstream changes (review only)
-        run: python3 scripts/upstream_review.py --output "$RUNNER_TEMP/upstream-review"
-      - name: Verify candidate preview remains exactly pinned and summarize risks
-        run: |
-          python3 - <<'PY'
-          import json, os, sys
-          from pathlib import Path
-          sys.path.insert(0,'scripts')
-          from upstream_review import verify_legacy_candidate_previews
-          directory=Path(os.environ["RUNNER_TEMP"])/"upstream-review"
-          report=json.loads((directory/"UPSTREAM_REVIEW.json").read_text())
-          checked=verify_legacy_candidate_previews(Path.cwd(),directory,report)
-          additions=sum(g["added"] for g in report["groups"].values())
-          deletions=sum(g["removed"] for g in report["groups"].values())
-          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as fd:
-              fd.write("## Upstream rule review (not publishable)\n")
-              fd.write(f"Sources requiring review: {report['incomplete_sources']}\n")
-              fd.write(f"Proposed additions: {additions}; proposed deletions: {deletions}\n")
-              fd.write(f"All {checked} legacy-catalog previews match pinned scopes; new owners excluded and reported.\n")
-          PY
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          name: upstream-safe-candidates-only
-          path: |
-            ${{ runner.temp }}/upstream-review/
-          retention-days: 7
-          if-no-files-found: error
-      - name: Require complete upstream source coverage after uploading evidence
-        if: always()
+          node-version: '22'
+      - name: Validate the exact current formal release
         run: |
-          python3 scripts/verify_upstream_coverage.py \
-            --catalog rules/sources.json \
-            --report "$RUNNER_TEMP/upstream-review/UPSTREAM_REVIEW.json"
+          set -euo pipefail
+          python3 scripts/verify_release.py --check --remote
+          python3 scripts/license_audit.py --check
+          python3 -m unittest discover -s tests -p 'test_rolling_rules.py' -v
+      - name: Evaluate live sources and stage independent safe rule changes
+        run: |
+          set -euo pipefail
+          python3 scripts/rolling_rules.py prepare --output "$RUNNER_TEMP/rolling"
+          git config user.name "LoonKit CI"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- rules/
+          if ! git diff --cached --quiet; then
+            git commit -m "rules: stage verified rolling source changes"
+          fi
+          python3 scripts/rolling_rules.py activate --output "$RUNNER_TEMP/rolling" --asset-commit "$(git rev-parse HEAD)"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "release: advance stable rolling rules"
+          fi
+      - name: Validate exact candidate before touching main
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_release.py --check
+          python3 scripts/license_audit.py --check
+          python3 scripts/check_readme_presentation.py
+          python3 scripts/test_suites.py current
+          python3 scripts/build_diagnostics.py --check
+          node --test tests/diagnostics*.test.cjs
+          test -z "$(git status --porcelain)"
+      - name: Publish verified immutable assets and advance main without a force push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$EXPECTED_SHA"
+          version="$(python3 -c 'import json; print(json.load(open("build/release_spec.json"))["stable_release_version"])')"
+          head="$(git rev-parse HEAD)"
+          if [ "$head" != "$EXPECTED_SHA" ]; then
+            stage="automation/rolling-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            git push origin "HEAD:refs/heads/$stage"
+            trap 'git push origin --delete "$stage" || true' EXIT
+            for attempt in 1 2 3; do
+              if python3 scripts/verify_release.py --check --remote; then break; fi
+              if [ "$attempt" = 3 ]; then exit 1; fi
+              sleep 15
+            done
+            # The staging commit is exactly the candidate that passed tests.
+            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$EXPECTED_SHA"
+            git push origin HEAD:refs/heads/main
+          fi
+          # Scheduled GITHUB_TOKEN pushes do not trigger the normal push CI.
+          # All production gates above ran on this exact candidate.
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "$version already published; keep its immutable assets."
+          else
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$version" >/dev/null 2>&1; then
+              echo "Existing tag without release; refusing to overwrite."
+              exit 1
+            fi
+            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$head"
+            sha256sum -c "release/SHA256SUMS.$version"
+            gh release create "$version" LoonKit.lcf "release/SHA256SUMS.$version" \
+              build/release_manifest.json build/release_spec.json \
+              --target "$head" --title "LoonKit $version" \
+              --notes-file "docs/RELEASE_NOTES_$version.md" --latest
+          fi
+      - name: Preserve full decision evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stable-rolling-audit
+          path: ${{ runner.temp }}/rolling/
+          retention-days: 30
+          if-no-files-found: warn

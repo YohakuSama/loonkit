@@ -497,28 +497,37 @@ def verify_legacy_candidate_previews(root: Path, directory: Path, report: dict,
     return len(baseline)
 
 
-def build_report(root: Path = ROOT, fetcher=None, *, baseline_rules=None) -> tuple[dict, dict[str, bytes], dict]:
+def build_report(root: Path = ROOT, fetcher=None, *, baseline_rules=None, catalog_sources=None) -> tuple[dict, dict[str, bytes], dict]:
     """Return report, exact fetched snapshots, and full change record (no writes)."""
     root = Path(root)
-    sources = json.loads((root / "rules/sources.json").read_text(encoding="utf-8"))["sources"]
-    manifest = json.loads((root / "build/engine_manifest.json").read_text(encoding="utf-8"))
-    active = manifest["active_groups"]
-    if len(sources) != 87 or len(active) != 26:
-        raise ValueError("source catalog or active policy set unexpectedly changed")
-    release_path=root/'build/release_manifest.json'
-    unmatched_runtime_groups = []
-    if baseline_rules is None and release_path.is_file() and json.loads(release_path.read_text()).get('schema_version') == 2:
-        current = runtime_baseline(root)
-        allowed = set(active) | set(manifest["inactive_groups"])
-        # Limit the 87-source audit without losing evidence of newer owners.
-        baseline_rules, unmatched_runtime_groups = project_catalog_baseline(current, allowed)
-    if baseline_rules is not None:
-        allowed = set(active) | set(manifest["inactive_groups"])
-        if not isinstance(baseline_rules, dict) or not baseline_rules or set(baseline_rules) - allowed:
-            raise ValueError("unreviewed beta baseline owners")
-        if any(not isinstance(v, set) or not v for v in baseline_rules.values()):
-            raise ValueError("empty or invalid last-known-good beta baseline")
+    if catalog_sources is not None:
+        if not baseline_rules or any(not isinstance(v, set) or not v for v in baseline_rules.values()):
+            raise ValueError("complete formal baseline required")
         active = sorted(baseline_rules)
+        sources = catalog_sources
+        if any(s["group"] not in baseline_rules for s in sources):
+            raise ValueError("rolling catalog refers to a non-runtime owner")
+        unmatched_runtime_groups = sorted(set(active) - {s["group"] for s in sources})
+    else:
+        sources = json.loads((root / "rules/sources.json").read_text(encoding="utf-8"))["sources"]
+        manifest = json.loads((root / "build/engine_manifest.json").read_text(encoding="utf-8"))
+        active = manifest["active_groups"]
+        if len(sources) != 87 or len(active) != 26:
+            raise ValueError("source catalog or active policy set unexpectedly changed")
+        release_path=root/'build/release_manifest.json'
+        unmatched_runtime_groups = []
+        if baseline_rules is None and release_path.is_file() and json.loads(release_path.read_text()).get('schema_version') == 2:
+            current = runtime_baseline(root)
+            allowed = set(active) | set(manifest["inactive_groups"])
+            # Limit the 87-source audit without losing evidence of newer owners.
+            baseline_rules, unmatched_runtime_groups = project_catalog_baseline(current, allowed)
+        if baseline_rules is not None:
+            allowed = set(active) | set(manifest["inactive_groups"])
+            if not isinstance(baseline_rules, dict) or not baseline_rules or set(baseline_rules) - allowed:
+                raise ValueError("unreviewed beta baseline owners")
+            if any(not isinstance(v, set) or not v for v in baseline_rules.values()):
+                raise ValueError("empty or invalid last-known-good beta baseline")
+            active = sorted(baseline_rules)
     groups: dict[str, set[str]] = {g: set() for g in active}
     provenance = defaultdict(set)
     snapshots: dict[str, bytes] = {}

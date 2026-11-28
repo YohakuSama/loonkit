@@ -121,11 +121,12 @@ class RegionalRouteTests(unittest.TestCase):
         # the parent apple.com.edgekey.net suffix. The historical Beta
         # snapshot keeps those four rules in addition to the 13 archived
         # conditional entries. No loss of effective hostname coverage.
-        active=json.loads((ROOT/'build/release_manifest.json').read_text())
-        apple=next(row for row in active['runtime_resources'] if row['tag']=='Our-Apple')
-        expected_beta_only=17 if apple['path'].endswith('/v7.0.16/Apple.lsr') else 13
-        self.assertEqual(len(beta['Apple'] - formal['Apple']), expected_beta_only)
-        self.assertEqual(len(beta['Bilibili'] - formal['Bilibili']), 8)
+        reviewed_apple = set(content_rules((ROOT/'rules/releases/v7.0.16/Apple.lsr').read_bytes()))
+        reviewed_bilibili = set(content_rules((ROOT/'rules/releases/v7.0.3/Bilibili.lsr').read_bytes()))
+        self.assertTrue(reviewed_apple <= formal['Apple'])
+        self.assertTrue(reviewed_bilibili <= formal['Bilibili'])
+        self.assertEqual(len(beta['Apple'] - reviewed_apple), 17)
+        self.assertEqual(len(beta['Bilibili'] - reviewed_bilibili), 8)
 
     def test_upstream_plan_cannot_shadow_cn_only_scopes(self):
         from beta_upstream_delivery import effective_conflict
