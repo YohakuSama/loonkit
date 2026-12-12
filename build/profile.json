@@ -578,7 +578,7 @@
       "source_group": "Claude"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AIScoped.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/86c2f9fba3d91d5239ab568d63b020485ec75009/rules/releases/v7.0.17/AIScoped.lsr",
       "policy": "AI",
       "tag": "Our-AIScoped",
       "source_group": "AI"
@@ -656,7 +656,7 @@
       "source_group": "Abema"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/SharedInfrastructure.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/86c2f9fba3d91d5239ab568d63b020485ec75009/rules/releases/v7.0.17/SharedInfrastructure.lsr",
       "policy": "Proxy",
       "tag": "Our-SharedInfrastructure",
       "source_group": "SharedInfrastructure"
