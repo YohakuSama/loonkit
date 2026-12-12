@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "label": "v7.0.16",
+  "label": "v7.0.17",
   "profile_sha256": {
-    "LoonKit.lcf": "9f41e86fd329c981c50920c43ce2bb5ab6a89c9b0f654cb7efaa17e2ab586267"
+    "LoonKit.lcf": "efe52f8c3c59b52221784949cac45d3d95ef15b0748dd1a8e00ef7b570341f12"
   },
-  "runtime_directives_sha256": "cd3252d57c61bc894ebe31ecc46a626bed8f48fb4b982945595acd908ddfe1cc",
+  "runtime_directives_sha256": "d12f2a28aedfc5e330bf0fb1b9c826759a0dc2beaf74a9e7c52b587e8493eb1c",
   "remote_subscription_count": 44,
-  "remote_rule_count": 196797,
-  "runtime_rule_matcher_count": 196797,
+  "remote_rule_count": 196804,
+  "runtime_rule_matcher_count": 196804,
   "runtime_resources": [
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/90659c20351c37fe505d7db18896baf0aeb8f59d/rules/releases/v7.0.13/AdBlockBalanced.lsr",
@@ -100,14 +100,14 @@
       "matcher_count": 9
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AIScoped.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.3/AIScoped.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/86c2f9fba3d91d5239ab568d63b020485ec75009/rules/releases/v7.0.17/AIScoped.lsr",
+      "commit": "86c2f9fba3d91d5239ab568d63b020485ec75009",
+      "path": "rules/releases/v7.0.17/AIScoped.lsr",
       "policy": "AI",
       "tag": "Our-AIScoped",
       "enabled": "true",
-      "sha256": "2ce8d9baeb0607f9d01235155ffb01d1f6f7cc01d666d225d00db039b12011cb",
-      "matcher_count": 81
+      "sha256": "41a2e727750c9d37dba093b690c5579416fb42fd46e0be53772eaf05f8e66917",
+      "matcher_count": 87
     },
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/GitHub.lsr",
@@ -230,14 +230,14 @@
       "matcher_count": 9
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/SharedInfrastructure.lsr",
-      "commit": "46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee",
-      "path": "rules/releases/v7.0.16/SharedInfrastructure.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/86c2f9fba3d91d5239ab568d63b020485ec75009/rules/releases/v7.0.17/SharedInfrastructure.lsr",
+      "commit": "86c2f9fba3d91d5239ab568d63b020485ec75009",
+      "path": "rules/releases/v7.0.17/SharedInfrastructure.lsr",
       "policy": "Proxy",
       "tag": "Our-SharedInfrastructure",
       "enabled": "true",
-      "sha256": "31f7b3409eb7e0247d71865cd06da69a520d621c81453776b814f13774c6f5a1",
-      "matcher_count": 25
+      "sha256": "49ff29e6776fd2fbef279bca0a750533865fab0e4755fe0de2bf2b984ecb25f6",
+      "matcher_count": 26
     },
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/SteamGlobal.lsr",
@@ -589,7 +589,7 @@
     "ChatGPT": 19,
     "Gemini": 20,
     "Claude": 9,
-    "AI": 81,
+    "AI": 87,
     "GitHub": 29,
     "Speedtest": 8,
     "AppleOTA": 82,
@@ -602,7 +602,7 @@
     "Reddit": 12,
     "Linkedin": 6,
     "Abema": 9,
-    "SharedInfrastructure": 25,
+    "SharedInfrastructure": 26,
     "Steam": 56,
     "YouTube": 183,
     "Netflix": 30,
@@ -723,7 +723,7 @@
     "channel": "stable"
   },
   "previous_release": {
-    "version": "v7.0.15",
-    "profile_sha256": "23f73efc78fb285b4b13ad70fbf922570ca9a74668a96c68247b21f1feca7fb0"
+    "version": "v7.0.16",
+    "profile_sha256": "9f41e86fd329c981c50920c43ce2bb5ab6a89c9b0f654cb7efaa17e2ab586267"
   }
 }

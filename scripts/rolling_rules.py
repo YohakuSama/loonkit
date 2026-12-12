@@ -33,6 +33,12 @@ EXTRA_BM = {
     "GitHub": "GitHub", "Cloudflare": "Cloudflare",
     "Speedtest": "Speedtest", "Crypto": "Crypto",
 }
+# Additional live inputs for existing remote owners; the historical source
+# catalog and published snapshots remain immutable.
+EXTRA_V2 = {
+    "AI": ("AI", ("meta-ai", "manus")),
+    "SharedInfrastructure": ("Proxy", ("wikimedia", "duolingo")),
+}
 PARSED = {"PARSED_FOR_REVIEW", "PARSED_WITH_DOCUMENTED_EXCLUSIONS"}
 # These scopes are deliberately maintained from reviewed local evidence.
 # Do not invent an authoritative general-purpose domestic AI source.
@@ -67,12 +73,15 @@ def catalog(root, owners):
                 "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/"
                        + name + "/" + name + ".list",
             })
-    if "SharedInfrastructure" in owners:
-        for name in ("wikimedia", "duolingo"):
+    for group, (policy, names) in EXTRA_V2.items():
+        if group not in owners:
+            continue
+        for name in names:
             result.append({
-                "id": "rolling-v2-" + name, "group": "SharedInfrastructure",
-                "policy": "Proxy", "format": "v2fly", "enabled": True,
+                "id": "rolling-v2-" + name, "group": group,
+                "policy": policy, "format": "v2fly", "enabled": True,
                 "min_rules": 1, "role": "baseline",
+                "skip_attrs": ["ads", "telemetry"],
                 "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/" + name,
             })
     missing = set(owners) - {r["group"] for r in result}

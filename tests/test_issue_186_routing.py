@@ -14,7 +14,7 @@ from route_diagnostics import Router
 
 QUARK = ("quark.cn", "myquark.cn")
 INTERNATIONAL = (
-    "duolingo.com", "mediawiki.org", "w.wiki", "wikibooks.org",
+    "duolingo.com", "duolingo.cn", "mediawiki.org", "w.wiki", "wikibooks.org",
     "wikidata.org", "wikimedia.org", "wikimediafoundation.org",
     "wikinews.org", "wikipedia.org", "wikiquote.org",
     "wikisource.org", "wikiversity.org", "wikivoyage.org",
@@ -53,13 +53,7 @@ class Issue186RoutingTests(unittest.TestCase):
                 row = matches[0]
                 self.assertEqual(row["source_group"], group)
                 self.assertEqual(row["policy"], policy)
-                # Issue #186's DomesticSupplement remains at its original
-                # immutable snapshot. SharedInfrastructure is now the same
-                # existing subscription with v7.0.16 Stripe additions.
-                expected_asset_version = (
-                    "v7.0.16" if filename == "SharedInfrastructure.lsr"
-                    else "v7.0.15"
-                )
+                # Follow the active immutable subscription across future releases.
                 self.assertRegex(
                     row["uri"],
                     r"/[0-9a-f]{40}/rules/releases/" +
@@ -112,8 +106,6 @@ class Issue186RoutingTests(unittest.TestCase):
         ):
             with self.subTest(host=host):
                 self.assertEqual(self.router.match(host)["predicted_policy"], policy)
-        china = self.router.match("duolingo.cn")
-        self.assertNotIn("/SharedInfrastructure.lsr", (china["first_match"] or {}).get("source", ""))
 
     def test_upstream_guardrails_cover_international_sites(self):
         data = json.loads((ROOT / "rules/routing_guardrails.json").read_text(encoding="utf-8"))

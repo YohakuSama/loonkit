@@ -42,22 +42,6 @@
       "sha256": "429492040d201d7cefa5317efb0807fc30136f1e7cf67d522342de326916dae4"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee/rules/releases/v7.0.16/SharedInfrastructure.lsr",
-      "commit": "46ca9564c4ae6b9bb6ccc789ddad192a8ab1dcee",
-      "path": "rules/releases/v7.0.16/SharedInfrastructure.lsr",
-      "kind": "rule",
-      "local_path": "rules/releases/v7.0.16/SharedInfrastructure.lsr",
-      "sha256": "31f7b3409eb7e0247d71865cd06da69a520d621c81453776b814f13774c6f5a1"
-    },
-    {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AIScoped.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.3/AIScoped.lsr",
-      "kind": "rule",
-      "local_path": "rules/releases/v7.0.3/AIScoped.lsr",
-      "sha256": "2ce8d9baeb0607f9d01235155ffb01d1f6f7cc01d666d225d00db039b12011cb"
-    },
-    {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/AnimeCrazy.lsr",
       "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
       "path": "rules/releases/v7.0.3/AnimeCrazy.lsr",
@@ -360,6 +344,22 @@
       "kind": "rule",
       "local_path": "rules/releases/v7.0.5/TikTok.lsr",
       "sha256": "7ed1afd1772a81cedf24c845677c05b9b9cb4fcace4bbf026223dc6f50436e14"
+    },
+    {
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/86c2f9fba3d91d5239ab568d63b020485ec75009/rules/releases/v7.0.17/AIScoped.lsr",
+      "commit": "86c2f9fba3d91d5239ab568d63b020485ec75009",
+      "path": "rules/releases/v7.0.17/AIScoped.lsr",
+      "kind": "rule",
+      "local_path": "rules/releases/v7.0.17/AIScoped.lsr",
+      "sha256": "41a2e727750c9d37dba093b690c5579416fb42fd46e0be53772eaf05f8e66917"
+    },
+    {
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/86c2f9fba3d91d5239ab568d63b020485ec75009/rules/releases/v7.0.17/SharedInfrastructure.lsr",
+      "commit": "86c2f9fba3d91d5239ab568d63b020485ec75009",
+      "path": "rules/releases/v7.0.17/SharedInfrastructure.lsr",
+      "kind": "rule",
+      "local_path": "rules/releases/v7.0.17/SharedInfrastructure.lsr",
+      "sha256": "49ff29e6776fd2fbef279bca0a750533865fab0e4755fe0de2bf2b984ecb25f6"
     },
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/8aa47091f5a88aa71ff3f5c9d92d8a85ebaaee73/rules/releases/v7.0.15/DomesticSupplement.lsr",
