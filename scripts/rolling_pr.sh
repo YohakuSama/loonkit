@@ -39,7 +39,7 @@ propose)
   url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
     --title "rules: roll stable sources ($version)" \
     --body "Generated from $EXPECTED_SHA. Candidate: $HEAD_SHA. Use a merge commit to keep pinned rule assets reachable. The protected production check and post-merge release workflow remain required.") || {
-      report "Could not open PR. Check the Actions PR-creation permission or LOONKIT_ROLLING_PR_TOKEN. Candidate retained: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"; exit 1;
+      report "Could not open PR. Check the rolling GitHub App configuration in docs/MAINTAINING.md. Candidate retained: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"; exit 1;
     }
   pr=${url##*/}
   [[ "$pr" =~ ^[1-9][0-9]*$ ]]

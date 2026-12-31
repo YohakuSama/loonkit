@@ -69,9 +69,13 @@ README、操作指南、规则说明或诊断说明的文字更新**不需要启
 
 候选通过生产回归后只推送到隔离分支；远程字节校验通过才向受保护的 main 提 PR。请用 **merge commit**，使配置固定的资源提交始终可达。合并后的 main 再跑完整 Production CI，只有成功的 push 检查才能由 Publish Verified Stable Release 发布该 SHA。未合并前不更新订阅、不发 tag。已有滚动 PR 未解决时不会再开一份。已有 tag、历史规则文件和客户端入口保持不变。用户开启原配置地址的托管更新即可接收新版本，不需重新导入或逐次确认。首次登记无历史输入的新来源以完整快照为初始基线，避免重新引入已被人工排除的规则。
 
-**无人值守合并：** 可在仓库 Actions secrets 配置 `LOONKIT_ROLLING_PR_TOKEN`（仅本仓库、非管理员、无分支绕过权限的专用账号 fine-grained token；Contents 和 Pull requests 读写，Checks 与 Commit statuses 只读）。自动化只在候选 SHA、main 基线不变，真实的 `production` 通过且 PR 可正常合并时执行 merge，不代替必需的人工审查。建议设置到期时间并轮换。不要把令牌提交到代码。
+**无人值守合并：** 使用只安装在本仓库的 GitHub App，工作流在候选通过验证后才申请短效 installation token。无须授予 Actions 自动批准 PR 的权限，也不使用维护者 PAT。一次性配置：
 
-未配置专用凭据时，使用受限的 `GITHUB_TOKEN` 提 PR，需要仓库原本允许 Actions 创建 PR；此模式不代替维护者合并。按 GitHub 提示批准 workflow 运行，Production CI 通过后用 merge commit 合并。如不能开 PR，工作流会给出候选的 compare 链接，分支保留供复查。维护者合并会正常触发 main CI。无需放宽分支保护，也不要使用 squash、rebase 或强推。遇到 main 已前进、候选改写或 CI 失败，先审查或关闭旧 PR，再从最新 main 重跑 Stable Rolling Rules。
+1. [新建私有 GitHub App](https://github.com/settings/apps/new)，Homepage 填仓库地址、不启用 webhook；Repository permissions 仅 **Contents、Pull requests 读写**，**Actions、Checks、Commit statuses 只读**。Install App 时选 Only select repositories → loonkit。不要将 App 加入 branch protection 或 ruleset 的 bypass 列表。
+2. 在[仓库 Actions 变量](https://github.com/YohakuSama/loonkit/settings/variables/actions)保存 `LOONKIT_ROLLING_APP_CLIENT_ID`（App 的 Client ID，不是 App ID）。在 App 的设置页生成私钥，把完整 PEM 直接保存至[仓库 Actions secret](https://github.com/YohakuSama/loonkit/settings/secrets/actions/new)，名称 `LOONKIT_ROLLING_APP_PRIVATE_KEY`；不要提交、粘贴到聊天或记录到日志。
+3. 在 [Stable Rolling Rules](https://github.com/YohakuSama/loonkit/actions/workflows/rules-update.yml) 的 main 分支运行一次。真实 `production` 通过、候选和 main 基线不变、所有必需审批已满足时才正常 merge；此 App 不批准自己的 PR。没有规则变化时不重复发版。
+
+缺少配置时，定时任务会在创建分支前明确报错。人工 workflow_dispatch 仍可生成隔离候选；默认 GITHUB_TOKEN 如被仓库禁止创建 PR，会保留 compare 链接供维护者正常提 PR。无需改变该权限开关。先通过真实 CI 再用 merge commit 合并；不要 squash、rebase、强推。遇到 main 已前进、候选改写或 CI 失败，审查或关闭旧 PR，再从最新 main 重跑。
 
 ## 创建下一版本
 

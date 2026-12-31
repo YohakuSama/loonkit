@@ -49,7 +49,7 @@ class Delivery(unittest.TestCase):
         self.env = dict(os.environ, PATH=str(self.root) + ":" + os.environ["PATH"],
                         GH_TOKEN="dummy", GITHUB_REPOSITORY="example/project", EXPECTED_SHA=self.base,
                         LIVE_MAIN=self.base, GITHUB_RUN_ID="11", GITHUB_RUN_ATTEMPT="1",
-                        GITHUB_OUTPUT=str(self.root / "output"), PULLS=str(self.root / "pulls"),
+                        GITHUB_STEP_SUMMARY=str(self.root / "summary"), GITHUB_OUTPUT=str(self.root / "output"), PULLS=str(self.root / "pulls"),
                         STATE=str(self.root / "state"), CALLS=str(self.root / "calls"),
                         BRANCH=self.branch, PR="42", HEAD_SHA=self.head)
         (self.root / "pulls").write_text("[]")
