@@ -49,7 +49,7 @@ class Delivery(unittest.TestCase):
         self.env = dict(os.environ, PATH=str(self.root) + ":" + os.environ["PATH"],
                         GH_TOKEN="dummy", GITHUB_REPOSITORY="example/project", EXPECTED_SHA=self.base,
                         LIVE_MAIN=self.base, GITHUB_RUN_ID="11", GITHUB_RUN_ATTEMPT="1",
-                        GITHUB_OUTPUT=str(self.root / "output"), PULLS=str(self.root / "pulls"),
+                        GITHUB_STEP_SUMMARY=str(self.root / "summary"), GITHUB_OUTPUT=str(self.root / "output"), PULLS=str(self.root / "pulls"),
                         STATE=str(self.root / "state"), CALLS=str(self.root / "calls"),
                         BRANCH=self.branch, PR="42", HEAD_SHA=self.head)
         (self.root / "pulls").write_text("[]")
@@ -88,6 +88,15 @@ class Delivery(unittest.TestCase):
         self.git("checkout", "-q", "--detach", self.base)
         self.assertIn("No rolling changes", self.invoke("stage").stdout)
         self.assertFalse((self.root / "output").exists())
+
+    def test_unconfigured_schedule_is_harmless_and_noop_stays_green(self):
+        self.env.update(REQUIRE_APP="true", APP_CLIENT_ID="")
+        result = self.invoke("stage")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("No branch, PR, or release", result.stdout)
+        self.assertFalse(self.git("ls-remote", "origin", "refs/heads/" + self.branch))
+        self.git("checkout", "-q", "--detach", self.base)
+        self.assertEqual(self.invoke("stage").returncode, 0)
 
     def test_no_token_no_merge(self):
         self.env["GH_TOKEN"] = ""

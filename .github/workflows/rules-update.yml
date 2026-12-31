@@ -71,12 +71,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ github.sha }}
+          REQUIRE_APP: ${{ github.event_name != 'workflow_dispatch' }}
+          APP_CLIENT_ID: ${{ vars.LOONKIT_ROLLING_APP_CLIENT_ID }}
         run: bash scripts/rolling_pr.sh stage
+      - name: Obtain a short-lived token for this repository only
+        if: steps.stage.outputs.branch != '' && vars.LOONKIT_ROLLING_APP_CLIENT_ID != ''
+        id: rolling_app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.LOONKIT_ROLLING_APP_CLIENT_ID }}
+          private-key: ${{ secrets.LOONKIT_ROLLING_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: read
+          permission-checks: read
+          permission-statuses: read
       - name: Open protected-main pull request
         if: steps.stage.outputs.branch != ''
         id: proposal
         env:
-          GH_TOKEN: ${{ secrets.LOONKIT_ROLLING_PR_TOKEN || github.token }}
+          GH_TOKEN: ${{ steps.rolling_app.outputs.token || github.token }}
           EXPECTED_SHA: ${{ github.sha }}
           BRANCH: ${{ steps.stage.outputs.branch }}
           HEAD_SHA: ${{ steps.stage.outputs.head }}
@@ -84,7 +99,7 @@ jobs:
       - name: Merge only after the required production checks pass
         if: steps.proposal.outputs.pr != ''
         env:
-          GH_TOKEN: ${{ secrets.LOONKIT_ROLLING_PR_TOKEN }}
+          GH_TOKEN: ${{ steps.rolling_app.outputs.token }}
           EXPECTED_SHA: ${{ github.sha }}
           BRANCH: ${{ steps.stage.outputs.branch }}
           HEAD_SHA: ${{ steps.stage.outputs.head }}
