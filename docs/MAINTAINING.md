@@ -67,7 +67,11 @@ README、操作指南、规则说明或诊断说明的文字更新**不需要启
 
 `Stable Rolling Rules` 每日检查正式版现役资源，不再以旧 Beta 为更新基线。它复用原有来源、补充独立服务来源并按当前策略组重新归属；DomesticAI 保留明确的维护范围，不假定未经验证的上游。逐条验证新增规则，隔离宽泛 IP、关键词、归属冲突、历史主动排除及无法确认来源的规则。只自动移除由滚动机制引入且连续两次完整检查已消失的规则。
 
-通过生产回归及远程字节校验后，自动递增正式补丁版本、提交固定资源并发布；失败时原 main 配置保持不变。已有 tag、历史规则文件和客户端入口保持不变。用户开启原配置地址的托管更新即可接收新版本，不需重新导入或逐次确认。首次登记无历史输入的新来源以完整快照为初始基线，避免重新引入已被人工排除的规则。
+候选通过生产回归后只推送到隔离分支；远程字节校验通过才向受保护的 main 提 PR。请用 **merge commit**，使配置固定的资源提交始终可达。合并后的 main 再跑完整 Production CI，只有成功的 push 检查才能由 Publish Verified Stable Release 发布该 SHA。未合并前不更新订阅、不发 tag。已有滚动 PR 未解决时不会再开一份。已有 tag、历史规则文件和客户端入口保持不变。用户开启原配置地址的托管更新即可接收新版本，不需重新导入或逐次确认。首次登记无历史输入的新来源以完整快照为初始基线，避免重新引入已被人工排除的规则。
+
+**无人值守合并：** 可在仓库 Actions secrets 配置 `LOONKIT_ROLLING_PR_TOKEN`（仅本仓库、非管理员、无分支绕过权限的专用账号 fine-grained token；Contents 和 Pull requests 读写，Checks 与 Commit statuses 只读）。自动化只在候选 SHA、main 基线不变，真实的 `production` 通过且 PR 可正常合并时执行 merge，不代替必需的人工审查。建议设置到期时间并轮换。不要把令牌提交到代码。
+
+未配置专用凭据时，使用受限的 `GITHUB_TOKEN` 提 PR，需要仓库原本允许 Actions 创建 PR；此模式不代替维护者合并。按 GitHub 提示批准 workflow 运行，Production CI 通过后用 merge commit 合并。如不能开 PR，工作流会给出候选的 compare 链接，分支保留供复查。维护者合并会正常触发 main CI。无需放宽分支保护，也不要使用 squash、rebase 或强推。遇到 main 已前进、候选改写或 CI 失败，先审查或关闭旧 PR，再从最新 main 重跑 Stable Rolling Rules。
 
 ## 创建下一版本
 

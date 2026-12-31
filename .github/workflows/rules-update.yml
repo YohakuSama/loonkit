@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/rules-update.yml'
       - 'scripts/rolling_rules.py'
+      - 'scripts/rolling_pr.sh'
       - 'scripts/upstream_review.py'
       - 'rules/sources.json'
 permissions:
@@ -22,6 +23,7 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -64,45 +66,30 @@ jobs:
           python3 scripts/build_diagnostics.py --check
           node --test tests/diagnostics*.test.cjs
           test -z "$(git status --porcelain)"
-      - name: Publish verified immutable assets and advance main without a force push
+      - name: Stage candidate on an isolated branch for production CI
+        id: stage
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          gh auth setup-git
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$EXPECTED_SHA"
-          version="$(python3 -c 'import json; print(json.load(open("build/release_spec.json"))["stable_release_version"])')"
-          head="$(git rev-parse HEAD)"
-          if [ "$head" != "$EXPECTED_SHA" ]; then
-            stage="automation/rolling-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-            git push origin "HEAD:refs/heads/$stage"
-            trap 'git push origin --delete "$stage" || true' EXIT
-            for attempt in 1 2 3; do
-              if python3 scripts/verify_release.py --check --remote; then break; fi
-              if [ "$attempt" = 3 ]; then exit 1; fi
-              sleep 15
-            done
-            # The staging commit is exactly the candidate that passed tests.
-            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$EXPECTED_SHA"
-            git push origin HEAD:refs/heads/main
-          fi
-          # Scheduled GITHUB_TOKEN pushes do not trigger the normal push CI.
-          # All production gates above ran on this exact candidate.
-          if gh release view "$version" >/dev/null 2>&1; then
-            echo "$version already published; keep its immutable assets."
-          else
-            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$version" >/dev/null 2>&1; then
-              echo "Existing tag without release; refusing to overwrite."
-              exit 1
-            fi
-            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$head"
-            sha256sum -c "release/SHA256SUMS.$version"
-            gh release create "$version" LoonKit.lcf "release/SHA256SUMS.$version" \
-              build/release_manifest.json build/release_spec.json \
-              --target "$head" --title "LoonKit $version" \
-              --notes-file "docs/RELEASE_NOTES_$version.md" --latest
-          fi
+        run: bash scripts/rolling_pr.sh stage
+      - name: Open protected-main pull request
+        if: steps.stage.outputs.branch != ''
+        id: proposal
+        env:
+          GH_TOKEN: ${{ secrets.LOONKIT_ROLLING_PR_TOKEN || github.token }}
+          EXPECTED_SHA: ${{ github.sha }}
+          BRANCH: ${{ steps.stage.outputs.branch }}
+          HEAD_SHA: ${{ steps.stage.outputs.head }}
+        run: bash scripts/rolling_pr.sh propose
+      - name: Merge only after the required production checks pass
+        if: steps.proposal.outputs.pr != ''
+        env:
+          GH_TOKEN: ${{ secrets.LOONKIT_ROLLING_PR_TOKEN }}
+          EXPECTED_SHA: ${{ github.sha }}
+          BRANCH: ${{ steps.stage.outputs.branch }}
+          HEAD_SHA: ${{ steps.stage.outputs.head }}
+          PR: ${{ steps.proposal.outputs.pr }}
+        run: bash scripts/rolling_pr.sh merge
       - name: Preserve full decision evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

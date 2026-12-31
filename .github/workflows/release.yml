@@ -50,6 +50,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
@@ -83,6 +84,23 @@ jobs:
           python3 scripts/license_audit.py --check
           version="$(python3 -c "import json; print(json.load(open('build/release_spec.json'))['stable_release_version'])")"
           test "$(head -n 1 LoonKit.lcf)" = "# LoonKit $version"
+          # A squash/rebase can discard the pre-profile asset commit. A temporarily
+          # reachable raw URL is not enough to establish durable release ancestry.
+          python3 - <<'PYTHON'
+          import json, re, subprocess
+          from pathlib import Path
+          version = json.loads(Path("build/release_spec.json").read_text())["stable_release_version"]
+          pins = set()
+          for item in json.loads(Path("build/profile.json").read_text())["remote_rules"]:
+              url = item["uri"]
+              if f"/rules/releases/{version}/" in url:
+                  match = re.fullmatch(r"https://raw\.githubusercontent\.com/YohakuSama/loonkit/([0-9a-f]{40})/rules/releases/[^?#]+", url)
+                  if not match:
+                      raise SystemExit(f"Unexpected versioned rule URL: {url}")
+                  pins.add(match[1])
+          for pin in sorted(pins):
+              subprocess.run(["git", "merge-base", "--is-ancestor", pin, "HEAD"], check=True)
+          PYTHON
           sha256sum -c "release/SHA256SUMS.$version"
       - name: Publish immutable version release
         if: steps.publish_state.outputs.ready == 'true'
@@ -106,6 +124,8 @@ jobs:
           else
             notes+=(--generate-notes)
           fi
+          # Validation can outlast a concurrent main update. Never tag stale HEAD.
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_SHA"
           gh release create "$version" \
             LoonKit.lcf "release/SHA256SUMS.$version" \
             build/release_manifest.json build/release_spec.json \
