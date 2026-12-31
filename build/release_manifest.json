@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "label": "v7.0.17",
+  "label": "v7.0.18",
   "profile_sha256": {
-    "LoonKit.lcf": "efe52f8c3c59b52221784949cac45d3d95ef15b0748dd1a8e00ef7b570341f12"
+    "LoonKit.lcf": "9bf97c3a74a3ea956c6896c7605d6f05ee2ffd0be4530865342780e54d248a08"
   },
-  "runtime_directives_sha256": "d12f2a28aedfc5e330bf0fb1b9c826759a0dc2beaf74a9e7c52b587e8493eb1c",
+  "runtime_directives_sha256": "44b1393fa8f9e62e3bbf6110de2cb83061a723ba18dd412869d89f378c8fe5e7",
   "remote_subscription_count": 44,
-  "remote_rule_count": 196804,
-  "runtime_rule_matcher_count": 196804,
+  "remote_rule_count": 196943,
+  "runtime_rule_matcher_count": 196943,
   "runtime_resources": [
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/90659c20351c37fe505d7db18896baf0aeb8f59d/rules/releases/v7.0.13/AdBlockBalanced.lsr",
@@ -70,44 +70,44 @@
       "matcher_count": 10
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/ChatGPT.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.3/ChatGPT.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/ChatGPT.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/ChatGPT.lsr",
       "policy": "ChatGPT",
       "tag": "Our-ChatGPT",
       "enabled": "true",
-      "sha256": "a3b9481b967f0e6ca5a4a72fe66bd69d5b500192edb1e981e2833cb6b2cfe2bf",
-      "matcher_count": 19
+      "sha256": "0856d60a971ffa68c6a55aea8b54ef3fdb3974bb873a65ee7f5bed1790b5db68",
+      "matcher_count": 26
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Gemini.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.3/Gemini.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/Gemini.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/Gemini.lsr",
       "policy": "Gemini",
       "tag": "Our-Gemini",
       "enabled": "true",
-      "sha256": "37ae274df700c1870139a587e3ea930ab43d0eab80c004b7200ce250dfed4602",
-      "matcher_count": 20
+      "sha256": "daa636e180e707f51fbdd792f64f27b288eb2aebe6a9aa302818a90bcf242e80",
+      "matcher_count": 25
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Claude.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.3/Claude.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/Claude.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/Claude.lsr",
       "policy": "Claude",
       "tag": "Our-Claude",
       "enabled": "true",
-      "sha256": "7223088486907b9750cf8b8c0f0cc9843d7e4b190a9a987a4ba378d27693b772",
-      "matcher_count": 9
+      "sha256": "2f9528eb7b19cdc3b0b8e197e89e2b9fe7379201f41dbdc783ea1ba3a27ca8d4",
+      "matcher_count": 20
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/86c2f9fba3d91d5239ab568d63b020485ec75009/rules/releases/v7.0.17/AIScoped.lsr",
-      "commit": "86c2f9fba3d91d5239ab568d63b020485ec75009",
-      "path": "rules/releases/v7.0.17/AIScoped.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/AIScoped.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/AIScoped.lsr",
       "policy": "AI",
       "tag": "Our-AIScoped",
       "enabled": "true",
-      "sha256": "41a2e727750c9d37dba093b690c5579416fb42fd46e0be53772eaf05f8e66917",
-      "matcher_count": 87
+      "sha256": "2bf9e9b742581025ddf41683ba95a0392730fd0a211312d38573a1e1f72cdcc8",
+      "matcher_count": 90
     },
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/GitHub.lsr",
@@ -170,14 +170,14 @@
       "matcher_count": 15
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Twitch.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.3/Service-Twitch.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/Service-Twitch.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/Service-Twitch.lsr",
       "policy": "Twitch",
       "tag": "Our-Service-Twitch",
       "enabled": "true",
-      "sha256": "61c3d2dd1d96ff7363a96c12e16febb40c794c3725751d9e1c93a9e3b623ddbb",
-      "matcher_count": 7
+      "sha256": "3cb8572f82d917bfe8c5337856003418324e54b85c19450fa77cf1e9c6fab775",
+      "matcher_count": 8
     },
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-BBC.lsr",
@@ -250,14 +250,14 @@
       "matcher_count": 4
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/YouTube.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.3/YouTube.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/YouTube.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/YouTube.lsr",
       "policy": "YouTube",
       "tag": "Our-YouTube",
       "enabled": "true",
-      "sha256": "eb9217f2f4acc25b3e95eb84aebb05d5b17725801c6ecadb6fcd95116d39fff4",
-      "matcher_count": 183
+      "sha256": "4afcb20078f7a31f0b662bdb55400f2a88cb519b4080bc6da075e06b92e64602",
+      "matcher_count": 198
     },
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/Netflix.lsr",
@@ -270,14 +270,14 @@
       "matcher_count": 30
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Disney.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.3/Disney.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/Disney.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/Disney.lsr",
       "policy": "Disney",
       "tag": "Our-Disney",
       "enabled": "true",
-      "sha256": "c1866364b0059b45a04fae003bda90bdde97b80c398a6c706c029dbc105be8a5",
-      "matcher_count": 185
+      "sha256": "6310a6407b88f715a2f6e819ce5335dfcf4f67de4e4548916a4800e1f57a5a83",
+      "matcher_count": 231
     },
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/PrimeVideo.lsr",
@@ -290,14 +290,14 @@
       "matcher_count": 30
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/TikTok.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.5/TikTok.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/TikTok.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/TikTok.lsr",
       "policy": "TikTok",
       "tag": "Our-TikTok",
       "enabled": "true",
-      "sha256": "7ed1afd1772a81cedf24c845677c05b9b9cb4fcace4bbf026223dc6f50436e14",
-      "matcher_count": 54
+      "sha256": "df421cb039b5fb461205e9523184c9cb451a7520c60b0f88eff3c1634544d2d4",
+      "matcher_count": 57
     },
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Bilibili.lsr",
@@ -390,14 +390,14 @@
       "matcher_count": 29
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/HBO.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.3/HBO.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/HBO.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/HBO.lsr",
       "policy": "HBO",
       "tag": "Our-HBO",
       "enabled": "true",
-      "sha256": "2a14132e0030032747704bc60515d52c9ec9ced46f0cfeb7b4df35ae65429cb7",
-      "matcher_count": 88
+      "sha256": "43e18e47ed1a606870bfc8e62287abac8fd7887df3b91caa35f9af34f66f5974",
+      "matcher_count": 89
     },
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Google.lsr",
@@ -420,14 +420,14 @@
       "matcher_count": 645
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Steam.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.3/Steam.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/Steam.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/Steam.lsr",
       "policy": "Steam",
       "tag": "Our-Steam",
       "enabled": "true",
-      "sha256": "04deeddbd0608e461cca5739df5e1fe14ed70722792ffced1989d6c0eda4fc98",
-      "matcher_count": 52
+      "sha256": "08838dec75bb1f17c0ad9cb8432e68875b756beb36d257897bb12a16aa78da1b",
+      "matcher_count": 53
     },
     {
       "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Paypal.lsr",
@@ -440,14 +440,14 @@
       "matcher_count": 246
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/ChinaDirect.lsr",
-      "commit": "673e2b470b45f291ebf15bbf9dca232d10709bad",
-      "path": "rules/releases/v7.0.5/ChinaDirect.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/ChinaDirect.lsr",
+      "commit": "123ba19b091d68772653a46272e2a727b06457cd",
+      "path": "rules/releases/v7.0.18/ChinaDirect.lsr",
       "policy": "DIRECT",
       "tag": "Our-ChinaDirect-Scoped",
       "enabled": "true",
-      "sha256": "ba9508eab3a0b49d516f8e47bc6408853587b78101a2b3061974677b7d1487a6",
-      "matcher_count": 114705
+      "sha256": "fdfd4c785a632bc4aec1e0cf040f8a1dbd74dc913170e6da7d53c120a87bf2ac",
+      "matcher_count": 114751
     }
   ],
   "source_group_tags": {
@@ -586,29 +586,29 @@
     "DomesticCore": 11,
     "SteamCN": 13,
     "DomesticAI": 10,
-    "ChatGPT": 19,
-    "Gemini": 20,
-    "Claude": 9,
-    "AI": 87,
+    "ChatGPT": 26,
+    "Gemini": 25,
+    "Claude": 20,
+    "AI": 90,
     "GitHub": 29,
     "Speedtest": 8,
     "AppleOTA": 82,
     "Apple": 1560,
     "Cloudflare": 7,
     "Spotify": 15,
-    "Twitch": 7,
+    "Twitch": 8,
     "BBC": 13,
     "Line": 13,
     "Reddit": 12,
     "Linkedin": 6,
     "Abema": 9,
     "SharedInfrastructure": 26,
-    "Steam": 56,
-    "YouTube": 183,
+    "Steam": 57,
+    "YouTube": 198,
     "Netflix": 30,
-    "Disney": 185,
+    "Disney": 231,
     "PrimeVideo": 30,
-    "TikTok": 54,
+    "TikTok": 57,
     "Bilibili": 120,
     "動畫瘋": 6,
     "Dazn": 18,
@@ -618,11 +618,11 @@
     "Facebook": 489,
     "Twitter": 31,
     "Discord": 29,
-    "HBO": 88,
+    "HBO": 89,
     "Google": 681,
     "Microsoft": 645,
     "Paypal": 246,
-    "ChinaDirect": 114705
+    "ChinaDirect": 114751
   },
   "plugin_path": "release/Network_Diagnostics.plugin",
   "plugin_sha256": "a56f52a4be6b7d89e59f235bdaab9e37c4f8259855c26b1f41d3730b7af47dbb",
@@ -723,7 +723,7 @@
     "channel": "stable"
   },
   "previous_release": {
-    "version": "v7.0.16",
-    "profile_sha256": "9f41e86fd329c981c50920c43ce2bb5ab6a89c9b0f654cb7efaa17e2ab586267"
+    "version": "v7.0.17",
+    "profile_sha256": "efe52f8c3c59b52221784949cac45d3d95ef15b0748dd1a8e00ef7b570341f12"
   }
 }

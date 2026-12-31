@@ -560,25 +560,25 @@
       "source_group": "DomesticAI"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/ChatGPT.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/ChatGPT.lsr",
       "policy": "ChatGPT",
       "tag": "Our-ChatGPT",
       "source_group": "ChatGPT"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Gemini.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/Gemini.lsr",
       "policy": "Gemini",
       "tag": "Our-Gemini",
       "source_group": "Gemini"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Claude.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/Claude.lsr",
       "policy": "Claude",
       "tag": "Our-Claude",
       "source_group": "Claude"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/86c2f9fba3d91d5239ab568d63b020485ec75009/rules/releases/v7.0.17/AIScoped.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/AIScoped.lsr",
       "policy": "AI",
       "tag": "Our-AIScoped",
       "source_group": "AI"
@@ -620,7 +620,7 @@
       "source_group": "Spotify"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Service-Twitch.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/Service-Twitch.lsr",
       "policy": "Twitch",
       "tag": "Our-Service-Twitch",
       "source_group": "Twitch"
@@ -668,7 +668,7 @@
       "source_group": "Steam"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/YouTube.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/YouTube.lsr",
       "policy": "YouTube",
       "tag": "Our-YouTube",
       "source_group": "YouTube"
@@ -680,7 +680,7 @@
       "source_group": "Netflix"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Disney.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/Disney.lsr",
       "policy": "Disney",
       "tag": "Our-Disney",
       "source_group": "Disney"
@@ -692,7 +692,7 @@
       "source_group": "PrimeVideo"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/TikTok.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/TikTok.lsr",
       "policy": "TikTok",
       "tag": "Our-TikTok",
       "source_group": "TikTok"
@@ -752,7 +752,7 @@
       "source_group": "Discord"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/HBO.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/HBO.lsr",
       "policy": "HBO",
       "tag": "Our-HBO",
       "source_group": "HBO"
@@ -770,7 +770,7 @@
       "source_group": "Microsoft"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.3/Steam.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/Steam.lsr",
       "policy": "Steam",
       "tag": "Our-Steam",
       "source_group": "Steam"
@@ -782,7 +782,7 @@
       "source_group": "Paypal"
     },
     {
-      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/673e2b470b45f291ebf15bbf9dca232d10709bad/rules/releases/v7.0.5/ChinaDirect.lsr",
+      "uri": "https://raw.githubusercontent.com/YohakuSama/loonkit/123ba19b091d68772653a46272e2a727b06457cd/rules/releases/v7.0.18/ChinaDirect.lsr",
       "policy": "DIRECT",
       "tag": "Our-ChinaDirect-Scoped",
       "source_group": "ChinaDirect"
