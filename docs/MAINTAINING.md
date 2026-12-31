@@ -75,7 +75,7 @@ README、操作指南、规则说明或诊断说明的文字更新**不需要启
 2. 在[仓库 Actions 变量](https://github.com/YohakuSama/loonkit/settings/variables/actions)保存 `LOONKIT_ROLLING_APP_CLIENT_ID`（App 的 Client ID，不是 App ID）。在 App 的设置页生成私钥，把完整 PEM 直接保存至[仓库 Actions secret](https://github.com/YohakuSama/loonkit/settings/secrets/actions/new)，名称 `LOONKIT_ROLLING_APP_PRIVATE_KEY`；不要提交、粘贴到聊天或记录到日志。
 3. 在 [Stable Rolling Rules](https://github.com/YohakuSama/loonkit/actions/workflows/rules-update.yml) 的 main 分支运行一次。真实 `production` 通过、候选和 main 基线不变、所有必需审批已满足时才正常 merge；此 App 不批准自己的 PR。没有规则变化时不重复发版。
 
-缺少配置时，定时任务会在创建分支前明确报错。人工 workflow_dispatch 仍可生成隔离候选；默认 GITHUB_TOKEN 如被仓库禁止创建 PR，会保留 compare 链接供维护者正常提 PR。无需改变该权限开关。先通过真实 CI 再用 merge commit 合并；不要 squash、rebase、强推。遇到 main 已前进、候选改写或 CI 失败，审查或关闭旧 PR，再从最新 main 重跑。
+缺少配置时，无变化或有待处理 PR 的定时任务正常退出；有新候选时会在创建分支前明确报错。人工 workflow_dispatch 仍可生成隔离候选；默认 GITHUB_TOKEN 如被仓库禁止创建 PR，会保留 compare 链接供维护者正常提 PR。无需改变该权限开关。先通过真实 CI 再用 merge commit 合并；不要 squash、rebase、强推。遇到 main 已前进、候选改写或 CI 失败，审查或关闭旧 PR，再从最新 main 重跑。
 
 ## 创建下一版本
 

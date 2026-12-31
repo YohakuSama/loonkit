@@ -17,6 +17,10 @@ stage)
   pending=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" |
     jq -rs --arg repo "$GITHUB_REPOSITORY" '[.[][] | select(.head.repo.full_name == $repo and (.head.ref | startswith("automation/stable-rolling-"))) | .html_url] | join(" ")')
   if [[ -n "$pending" ]]; then report "Existing rolling PR: $pending. No duplicate created; resolve that PR first."; exit 0; fi
+  if [[ "${REQUIRE_APP:-false}" == true && -z "${APP_CLIENT_ID:-}" ]]; then
+    report "::error::A new rolling candidate needs the repository-scoped GitHub App (docs/MAINTAINING.md). No branch, PR, or release created."
+    exit 1
+  fi
   git merge-base --is-ancestor "$EXPECTED_SHA" "$head"
   BRANCH="automation/stable-rolling-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
   # Never update an existing ref. Run/attempt scopes keep retries independent.

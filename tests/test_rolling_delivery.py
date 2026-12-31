@@ -89,6 +89,15 @@ class Delivery(unittest.TestCase):
         self.assertIn("No rolling changes", self.invoke("stage").stdout)
         self.assertFalse((self.root / "output").exists())
 
+    def test_unconfigured_schedule_is_harmless_and_noop_stays_green(self):
+        self.env.update(REQUIRE_APP="true", APP_CLIENT_ID="")
+        result = self.invoke("stage")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("No branch, PR, or release", result.stdout)
+        self.assertFalse(self.git("ls-remote", "origin", "refs/heads/" + self.branch))
+        self.git("checkout", "-q", "--detach", self.base)
+        self.assertEqual(self.invoke("stage").returncode, 0)
+
     def test_no_token_no_merge(self):
         self.env["GH_TOKEN"] = ""
         self.assertIn("No dedicated", self.invoke("merge").stdout)

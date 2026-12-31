@@ -35,15 +35,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
-      - name: Check unattended delivery configuration
-        if: github.event_name != 'workflow_dispatch'
-        env:
-          APP_ID: ${{ vars.LOONKIT_ROLLING_APP_CLIENT_ID }}
-        run: |
-          if [ -z "$APP_ID" ]; then
-            echo "::error::Configure the repository-scoped rolling GitHub App (docs/MAINTAINING.md) before unattended runs. No candidate branch was created."
-            exit 1
-          fi
       - name: Validate the exact current formal release
         run: |
           set -euo pipefail
@@ -80,6 +71,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ github.sha }}
+          REQUIRE_APP: ${{ github.event_name != 'workflow_dispatch' }}
+          APP_CLIENT_ID: ${{ vars.LOONKIT_ROLLING_APP_CLIENT_ID }}
         run: bash scripts/rolling_pr.sh stage
       - name: Obtain a short-lived token for this repository only
         if: steps.stage.outputs.branch != '' && vars.LOONKIT_ROLLING_APP_CLIENT_ID != ''
